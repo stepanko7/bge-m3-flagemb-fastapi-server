@@ -3,6 +3,7 @@ name: bge-m3
 services:
   bge-m3:
     build: .
+    restart: unless-stopped
     ports:
       - "7997:7997"
     volumes:
