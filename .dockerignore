@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.py[oc]
+.pytest_cache
+.env
+.env.*
+*.safetensors
+*.bin
+*.pt
+*.pth
+models
+hf_cache
+.cache

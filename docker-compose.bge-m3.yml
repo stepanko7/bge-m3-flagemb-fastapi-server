@@ -1,0 +1,15 @@
+name: bge-m3
+
+services:
+  bge-m3:
+    build: .
+    ports:
+      - "7997:7997"
+    volumes:
+      - ${HF_CACHE_DIR:-${HOME}/.cache/huggingface}:/data/hf_cache
+    environment:
+      - MODEL_ID=${MODEL_ID:-BAAI/bge-m3}
+      - DEVICE=${DEVICE:-cpu}
+      - USE_FP16=${USE_FP16:-false}
+      - MAX_LENGTH=${MAX_LENGTH:-1024}
+      - BATCH_SIZE=${BATCH_SIZE:-16}

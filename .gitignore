@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments and tooling caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Model weights and downloaded caches (never commit these)
+models/
+hf_cache/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
