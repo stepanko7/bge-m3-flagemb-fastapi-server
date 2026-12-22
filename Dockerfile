@@ -1,12 +1,14 @@
 FROM python:3.14-slim
 
-# Copy uv binaries from the official Astral image
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+# Pin uv to match host version (0.13.12) which allows amdclang++ console_scripts in rocm-sdk-core
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /uvx /bin/
 
 WORKDIR /app
 
 # Install minimal runtime libraries required by self-contained ROCm/HIP wheels on Debian slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatomic1 \
+    libgomp1 \
     libnuma1 \
     libdrm2 \
     libdrm-amdgpu1 \

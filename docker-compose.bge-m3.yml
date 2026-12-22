@@ -10,8 +10,8 @@ services:
       - /dev/kfd
       - /dev/dri
     group_add:
-      - video
-      - render
+      - "983"
+      - "987"
     volumes:
       - ${HF_CACHE_DIR:-${HOME}/.cache/huggingface}:/data/hf_cache
     environment:
