@@ -21,10 +21,36 @@ requires-python = ">=3.14"
 dependencies = [
     "fastapi[standard]>=0.165.0",
     "flagembedding>=1.4.2",
-    "pydantic>=2.14.4",
+    "pydantic>=2.13,<2.14",
+    "rocm[libraries]==7.13.0a20260416",
+    "rocm-sdk-core==7.13.0a20260416",
+    "rocm-sdk-libraries-gfx120x-all==7.13.0a20260416",
+    "torch==2.13.0a0+rocm7.13.0a20260416",
+    "torchvision==0.27.0a0+rocm7.13.0a20260416",
+    "triton==3.7.0+git88e76e49.rocm7.13.0a20260416",
 ]
 
 [project.urls]
 Homepage = "https://github.com/stepanko7/bge-m3-flagemb-fastapi-server"
 Repository = "https://github.com/stepanko7/bge-m3-flagemb-fastapi-server"
 Companion = "https://github.com/stepanko7/localRAG"
+
+[[tool.uv.index]]
+name = "rocm-amd"
+url = "https://rocm.nightlies.amd.com/v2/gfx120X-all/"
+explicit = true
+
+[tool.uv.sources]
+rocm = [{ index = "rocm-amd" }]
+rocm-sdk-core = [{ index = "rocm-amd" }]
+rocm-sdk-devel = [{ index = "rocm-amd" }]
+rocm-sdk-libraries-gfx120x-all = [{ index = "rocm-amd" }]
+triton = [{ index = "rocm-amd" }]
+torch = [{ index = "rocm-amd" }]
+torchvision = [{ index = "rocm-amd" }]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+prerelease = "allow"
+package = false
+
