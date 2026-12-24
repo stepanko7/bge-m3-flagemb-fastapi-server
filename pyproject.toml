@@ -22,9 +22,19 @@ dependencies = [
     "fastapi[standard]>=0.165.0",
     "flagembedding>=1.4.2",
     "pydantic>=2.14.4",
+    "torch",
 ]
 
 [project.urls]
 Homepage = "https://github.com/stepanko7/bge-m3-flagemb-fastapi-server"
 Repository = "https://github.com/stepanko7/bge-m3-flagemb-fastapi-server"
 Companion = "https://github.com/stepanko7/localRAG"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
