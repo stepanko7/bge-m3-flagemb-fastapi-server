@@ -6,11 +6,21 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 WORKDIR /app
 
 # Enable bytecode compilation and copy mode for Docker layers
-ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy \
-    PYTHONUNBUFFERED=1 \
-    HF_HOME=/data/hf_cache \
-    PATH="/app/.venv/bin:$PATH"
+# ENV UV_COMPILE_BYTECODE=1 \
+#     UV_LINK_MODE=copy \
+#     PYTHONUNBUFFERED=1 \
+#     HF_HOME=/data/hf_cache \
+#     PATH="/app/.venv/bin:$PATH"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/data/hf_cache
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt
+
 
 # Install dependencies first (cached unless pyproject.toml or uv.lock changes)
 COPY pyproject.toml uv.lock README.md LICENSE ./
