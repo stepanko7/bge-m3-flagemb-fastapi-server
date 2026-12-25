@@ -3,6 +3,7 @@ name: bge-m3
 services:
   bge-m3:
     build: .
+    container_name: bge-m3-cpu
     image: bge-m3-server-cpu:latest  # <-- Sets the built image name and tag
     restart: unless-stopped
     ports:
