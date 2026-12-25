@@ -17,19 +17,32 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Enable bytecode compilation, copy mode, and GPU defaults for R9700
+# ENV UV_COMPILE_BYTECODE=1 \
+#     UV_LINK_MODE=copy \
+#     PYTHONUNBUFFERED=1 \
+#     HF_HOME=/data/hf_cache \
+#     DEVICE=cuda:0 \
+#     USE_FP16=true \
+#     HIP_VISIBLE_DEVICES=0 \
+#     PATH="/app/.venv/bin:$PATH"
+
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     PYTHONUNBUFFERED=1 \
     HF_HOME=/data/hf_cache \
     DEVICE=cuda:0 \
     USE_FP16=true \
-    HIP_VISIBLE_DEVICES=0 \
-    PATH="/app/.venv/bin:$PATH"
+    HIP_VISIBLE_DEVICES=0
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt
+
 
 # Install dependencies first (cached unless pyproject.toml or uv.lock changes)
-COPY pyproject.toml uv.lock README.md LICENSE ./
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project --no-dev
+# COPY pyproject.toml uv.lock README.md LICENSE ./
+# RUN --mount=type=cache,target=/root/.cache/uv \
+#     uv sync --frozen --no-install-project --no-dev
 
 # Copy application code
 COPY main.py .
