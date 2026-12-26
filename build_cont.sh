@@ -9,3 +9,4 @@ cd "$(dirname "$0")"
 
 #### docker compose -p bge-m3-flagemb-fastapi -f docker-compose.bge-m3.yml up -d --build
 docker compose -p bge-rocm -f docker-compose.bge-m3.yml up -d --build
+
